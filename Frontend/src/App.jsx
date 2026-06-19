@@ -7,12 +7,14 @@ import About from "./pages/About";
 import Skills from "./pages/Skills";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
+import Boot from "./pages/Boot";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Boot />} />
+        <Route path="/home" element={<Home />} />
 
         <Route path="/galaxy" element={<Galaxy />} />
 

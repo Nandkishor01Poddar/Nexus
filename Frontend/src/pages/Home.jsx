@@ -1,41 +1,28 @@
+import "./../styles/Home.css";
+
 import { motion } from "framer-motion";
-import SpaceScene from "../components/SpaceScene";
 import { useNavigate } from "react-router-dom";
+
+import SpaceScene from "../components/SpaceScene";
 
 export default function Home() {
   const navigate = useNavigate();
 
+  const openGalaxy = () => {
+    navigate("/galaxy");
+  };
+
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100vh",
-        position: "relative",
-        overflow: "hidden",
-        background: "#000",
-      }}
-    >
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-        }}
-      >
+    <div className="home">
+
+      <div className="scene">
         <SpaceScene />
       </div>
 
-      <div
-        style={{
-          position: "absolute",
-          bottom: "40px",
-          left: "50%",
-          transform: "translateX(-50%)",
-          textAlign: "center",
-          color: "white",
-          zIndex: 10,
-        }}
-      >
+      <div className="overlay">
+
         <motion.h1
+          className="title"
           initial={{
             opacity: 0,
             y: -50,
@@ -47,46 +34,25 @@ export default function Home() {
           transition={{
             duration: 1.5,
           }}
-          style={{
-            fontSize: "5rem",
-            letterSpacing: "8px",
-            marginBottom: "15px",
-
-            textShadow:
-              "0 0 20px #60a5fa, 0 0 40px #2563eb, 0 0 80px #2563eb",
-          }}
         >
           NEXUS
         </motion.h1>
 
         <motion.button
+          className="enter-btn"
           whileHover={{
             scale: 1.08,
           }}
           whileTap={{
-            scale: 0.95,
+            scale: .96,
           }}
-          onClick={() => navigate("/galaxy")}
-          style={{
-            marginBottom: "20px",
-            padding: "16px 42px",
-            border: "none",
-            borderRadius: "40px",
-            background: "#2563eb",
-            color: "white",
-            cursor: "pointer",
-            fontSize: "16px",
-            fontWeight: "bold",
-            letterSpacing: "2px",
-
-            boxShadow:
-              "0 0 25px #2563eb, 0 0 50px rgba(37,99,235,.4)",
-          }}
+          onClick={openGalaxy}
         >
           ENTER NEXUS
         </motion.button>
 
         <motion.p
+          className="subtitle"
           initial={{
             opacity: 0,
           }}
@@ -97,14 +63,12 @@ export default function Home() {
             delay: 1,
             duration: 1,
           }}
-          style={{
-            color: "#d1d5db",
-            fontSize: "1rem",
-          }}
         >
-          The Digital Twin Of Nandkishor
+          The Digital Twin of Nandkishor
         </motion.p>
+
       </div>
+
     </div>
   );
 }
