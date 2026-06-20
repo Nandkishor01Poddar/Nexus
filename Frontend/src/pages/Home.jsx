@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 
 import SpaceScene from "../components/SpaceScene";
+import GlowButton from "../components/UI/GlowButton";
 
 export default function Home() {
   const navigate = useNavigate();
@@ -38,18 +39,11 @@ export default function Home() {
           NEXUS
         </motion.h1>
 
-        <motion.button
-          className="enter-btn"
-          whileHover={{
-            scale: 1.08,
-          }}
-          whileTap={{
-            scale: .96,
-          }}
+        <GlowButton
           onClick={openGalaxy}
         >
           ENTER NEXUS
-        </motion.button>
+        </GlowButton>
 
         <motion.p
           className="subtitle"
